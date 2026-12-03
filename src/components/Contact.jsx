@@ -286,6 +286,15 @@ const Contact = () => {
                     >
                       <Icon name="linkedin" size={16} />
                     </a>
+                    <a
+                      href="https://www.instagram.com/seoa.mo/"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Instagram"
+                      className="text-[#5B6FA8] hover:text-[#1E2A5E] transition-colors"
+                    >
+                      <Icon name="instagram" size={16} />
+                    </a>
                   </div>
                 </div>
               </div>

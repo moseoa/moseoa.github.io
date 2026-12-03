@@ -222,7 +222,7 @@ const SketchbookMenu = () => {
                 >
                   inquiriesseoamo@gmail.com ↗
                 </a>
-                <div className="flex items-center gap-5">
+                <div className="flex flex-wrap items-center gap-4">
                   <a
                     href="https://github.com/moseoa"
                     target="_blank"
@@ -242,6 +242,16 @@ const SketchbookMenu = () => {
                   >
                     <Icon name="linkedin" size={16} />
                     LinkedIn
+                  </a>
+                  <a
+                    href="https://www.instagram.com/seoa.mo/"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-[#5B6FA8] hover:text-[#2E4085] no-underline transition-colors"
+                  >
+                    <Icon name="instagram" size={16} />
+                    Instagram
                   </a>
                 </div>
               </div>

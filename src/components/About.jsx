@@ -101,6 +101,19 @@ const About = () => {
             </motion.a>
 
             <motion.a
+              href="https://www.instagram.com/seoa.mo/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              whileHover={{ scale: 1.08, y: -1 }}
+              whileTap={{ scale: 0.95, y: 1 }}
+              className="w-11 h-11 rounded-full bg-white text-[#1E2A5E] border-[2.5px] border-[#1E2A5E] hover:bg-[#4F66BA] hover:text-white transition-colors inline-flex items-center justify-center"
+              style={{ boxShadow: '2.5px 3.5px 0px #9ED4F7' }}
+            >
+              <Icon name="instagram" size={19} />
+            </motion.a>
+
+            <motion.a
               href="mailto:inquiriesseoamo@gmail.com"
               aria-label="Email Seoa"
               whileHover={{ scale: 1.08, y: -1 }}

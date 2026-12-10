@@ -6,18 +6,29 @@ import TornSketchCard from './TornSketchCard';
 import sketchProjectsSrc from '../assets/images/sketch-projects.jpg';
 import sketchExperiencesSrc from '../assets/images/sketch-experiences.jpg';
 import sketchInterestsSrc from '../assets/images/sketch-interests.jpg';
+import appliedPodCoverSrc from '../assets/images/applied-pod-cover.jpg';
 
 const projects = [
   {
-    id: 1,
-    title:
-      "Does a Threshold-Based Diagnostic Consistency Framework for Women's Health Exist Within Family Physician Training in Canada?",
-    type: 'Research / Policy',
-    subtitle: 'Scoping Review',
-    desc: 'Health Policy Work',
-    tags: ['Health Policy', "Women's Health", 'Family Physician Training'],
-    link: 'https://familymed.my.canva.site',
-    isHealthPolicy: true,
+    id: 6,
+    title: 'the applied pod',
+    type: 'Podcast / Leadership',
+    subtitle: 'Founder & Host · McMaster Economics Society · 2026',
+    desc: 'Founded and host the McMaster Economics Society’s career-focused podcast — interviewing C-suite leaders, directors, McMaster alumni, and industry professionals with economics or adjacent degrees on their career journeys and advice for students.',
+    tags: ['Podcasting', 'Founder', 'McMaster Economics Society', 'Audio Production', 'Interviews'],
+    link: 'https://open.spotify.com/show/3fOMqyLQcCZzQEErAwm1jJ?si=504b3531cd8c455a',
+    coverSrc: appliedPodCoverSrc,
+    isPodcast: true,
+  },
+  {
+    id: 5,
+    title: 'From Pipe Dreams to Blindboxes: Consumption & Economics in Gen Z',
+    type: 'Publication / Economics',
+    subtitle: 'The Rational Choice · Issue 2: Economic Horizons (pp. 22–23) · 2026',
+    desc: 'Published article in the McMaster Economics Society’s journal examining Gen Z “trinket consumerism” — from blind-box scarcity and speculative hype to shifts in marginal propensity to consume, unattainable housing milestones, and gig-economy income.',
+    tags: ['Economics', 'Consumer Behaviour', 'The Rational Choice', 'Publication'],
+    link: 'https://www.maceconsociety.ca/magazine/TRC-Issue-2-Economic-Horizons.pdf#page=22',
+    isPublication: true,
   },
   {
     id: 2,
@@ -28,6 +39,17 @@ const projects = [
     tags: ['Swift / SwiftUI', 'UX/UI Design', 'Branding', 'AWS', 'Gemini API'],
     link: 'https://devpost.com/software/lavalock',
     isLava: true,
+  },
+  {
+    id: 1,
+    title:
+      "Does a Threshold-Based Diagnostic Consistency Framework for Women's Health Exist Within Family Physician Training in Canada?",
+    type: 'Research / Policy',
+    subtitle: 'Scoping Review',
+    desc: 'Health Policy Work',
+    tags: ['Health Policy', "Women's Health", 'Family Physician Training'],
+    link: 'https://familymed.my.canva.site',
+    isHealthPolicy: true,
   },
   {
     id: 3,
@@ -56,26 +78,6 @@ const projects = [
     link: 'https://www.canva.com/design/DAHCMni_xlo/wB3IpNEtiJJmz8yHET0ooQ/edit?utm_content=DAHCMni_xlo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
     stats: '1.2k followers · 345% engagement growth · 1 month to ship',
     isRedNote: true,
-  },
-  {
-    id: 5,
-    title: 'From Pipe Dreams to Blindboxes: Consumption & Economics in Gen Z',
-    type: 'Publication / Economics',
-    subtitle: 'The Rational Choice · Issue 2: Economic Horizons (pp. 22–23) · 2026',
-    desc: 'Published article in the McMaster Economics Society’s journal examining Gen Z “trinket consumerism” — from blind-box scarcity and speculative hype to shifts in marginal propensity to consume, unattainable housing milestones, and gig-economy income.',
-    tags: ['Economics', 'Consumer Behaviour', 'The Rational Choice', 'Publication'],
-    link: 'https://www.maceconsociety.ca/magazine/TRC-Issue-2-Economic-Horizons.pdf#page=22',
-    isPublication: true,
-  },
-  {
-    id: 6,
-    title: 'the applied pod',
-    type: 'Podcast / Leadership',
-    subtitle: 'Founder & Host · McMaster Economics Society · 2026',
-    desc: 'Founded and host the McMaster Economics Society’s career-focused podcast — interviewing C-suite leaders, directors, McMaster alumni, and industry professionals with economics or adjacent degrees on their career journeys and advice for students.',
-    tags: ['Podcasting', 'Founder', 'McMaster Economics Society', 'Audio Production', 'Interviews'],
-    link: 'https://open.spotify.com/show/3fOMqyLQcCZzQEErAwm1jJ?si=504b3531cd8c455a',
-    isPodcast: true,
   },
 ];
 
@@ -157,78 +159,84 @@ const SKETCH_CARDS = [
 
 const ProjectPreviewCard = ({ project }) => (
   <div className="w-full md:w-[43%] shrink-0">
-    <div className="relative aspect-[16/11] w-full rounded-2xl border-[2px] border-[#1E2A5E] bg-[#1A1D2E] overflow-hidden flex items-center justify-center -rotate-1 hover:rotate-0 transition-transform duration-300 shadow-[4px_5px_0_#C7E4FA]">
-      {project.isLava && (
+    <div
+      className={`relative aspect-[16/11] w-full rounded-2xl border-[2px] border-[#1E2A5E] overflow-hidden flex items-center justify-center -rotate-1 hover:rotate-0 transition-transform duration-300 shadow-[4px_5px_0_#C7E4FA] ${
+        project.coverSrc
+          ? 'bg-[linear-gradient(155deg,#891717_60%,#8E1C1B_100%)]'
+          : 'bg-[#1A1D2E]'
+      }`}
+    >
+      {project.coverSrc ? (
+        <img
+          src={project.coverSrc}
+          alt={project.title}
+          draggable="false"
+          className="w-full h-full object-contain block select-none"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+          }}
+        />
+      ) : (
         <>
-          <div className="absolute inset-0 bg-[#181210]" />
-          <div className="absolute rounded-full blur-[34px] animate-[float_6s_ease-in-out_infinite] w-[140px] h-[170px] bg-[radial-gradient(circle,#C4440A,#7A1A00)] top-[10%] left-[20%]" />
-          <div className="absolute rounded-full blur-[34px] animate-[float_6s_ease-in-out_infinite] w-[110px] h-[130px] bg-[radial-gradient(circle,#E8620A,#C4440A)] top-[45%] left-[42%] delay-[-2s]" />
-          <div className="absolute rounded-full blur-[34px] animate-[float_6s_ease-in-out_infinite] w-[85px] h-[105px] bg-[radial-gradient(circle,#C9A84C,#8A6A1A)] top-[58%] left-[18%] delay-[-4s]" />
-        </>
-      )}
+          {project.isLava && (
+            <>
+              <div className="absolute inset-0 bg-[#181210]" />
+              <div className="absolute rounded-full blur-[34px] animate-[float_6s_ease-in-out_infinite] w-[140px] h-[170px] bg-[radial-gradient(circle,#C4440A,#7A1A00)] top-[10%] left-[20%]" />
+              <div className="absolute rounded-full blur-[34px] animate-[float_6s_ease-in-out_infinite] w-[110px] h-[130px] bg-[radial-gradient(circle,#E8620A,#C4440A)] top-[45%] left-[42%] delay-[-2s]" />
+              <div className="absolute rounded-full blur-[34px] animate-[float_6s_ease-in-out_infinite] w-[85px] h-[105px] bg-[radial-gradient(circle,#C9A84C,#8A6A1A)] top-[58%] left-[18%] delay-[-4s]" />
+            </>
+          )}
 
-      {project.isRedNote && (
-        <>
-          <div className="absolute inset-0 bg-[#FFF4F6]" />
-          <div className="absolute rounded-full blur-[40px] animate-[float_8s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#FE2C55]/25 top-[-10%] left-[-10%]" />
-          <div className="absolute rounded-full blur-[45px] animate-[float_10s_ease-in-out_infinite] w-[220px] h-[220px] bg-[#FFB3C1]/35 bottom-[-20%] right-[-10%] delay-[-3s]" />
-          <div className="absolute w-[150%] h-[1px] bg-[#FE2C55]/15 rotate-45 top-[25%] left-[-25%]" />
-          <div className="absolute w-[150%] h-[1px] bg-[#FE2C55]/15 rotate-45 top-[55%] left-[-25%]" />
-        </>
-      )}
+          {project.isRedNote && (
+            <>
+              <div className="absolute inset-0 bg-[#FFF4F6]" />
+              <div className="absolute rounded-full blur-[40px] animate-[float_8s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#FE2C55]/25 top-[-10%] left-[-10%]" />
+              <div className="absolute rounded-full blur-[45px] animate-[float_10s_ease-in-out_infinite] w-[220px] h-[220px] bg-[#FFB3C1]/35 bottom-[-20%] right-[-10%] delay-[-3s]" />
+              <div className="absolute w-[150%] h-[1px] bg-[#FE2C55]/15 rotate-45 top-[25%] left-[-25%]" />
+              <div className="absolute w-[150%] h-[1px] bg-[#FE2C55]/15 rotate-45 top-[55%] left-[-25%]" />
+            </>
+          )}
 
-      {project.isHealthPolicy && (
-        <>
-          <div className="absolute inset-0 bg-[#0D2B30]" />
-          <div className="absolute rounded-full blur-[40px] animate-[float_8s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#0F766E]/40 top-[-5%] left-[-10%]" />
-          <div className="absolute rounded-full blur-[45px] animate-[float_10s_ease-in-out_infinite] w-[220px] h-[220px] bg-[#0EA5E9]/30 bottom-[-15%] right-[-10%] delay-[-3s]" />
-          <div className="absolute w-[150%] h-[1px] bg-white/10 rotate-12 top-[25%] left-[-25%]" />
-          <div className="absolute w-[150%] h-[1px] bg-white/10 rotate-12 top-[55%] left-[-25%]" />
-          <div className="absolute w-[150%] h-[1px] bg-white/10 rotate-12 top-[80%] left-[-25%]" />
-        </>
-      )}
+          {project.isHealthPolicy && (
+            <>
+              <div className="absolute inset-0 bg-[#0D2B30]" />
+              <div className="absolute rounded-full blur-[40px] animate-[float_8s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#0F766E]/40 top-[-5%] left-[-10%]" />
+              <div className="absolute rounded-full blur-[45px] animate-[float_10s_ease-in-out_infinite] w-[220px] h-[220px] bg-[#0EA5E9]/30 bottom-[-15%] right-[-10%] delay-[-3s]" />
+              <div className="absolute w-[150%] h-[1px] bg-white/10 rotate-12 top-[25%] left-[-25%]" />
+              <div className="absolute w-[150%] h-[1px] bg-white/10 rotate-12 top-[55%] left-[-25%]" />
+              <div className="absolute w-[150%] h-[1px] bg-white/10 rotate-12 top-[80%] left-[-25%]" />
+            </>
+          )}
 
-      {project.isTexit && (
-        <>
-          <div className="absolute inset-0 bg-[#1B254B]" />
-          <div className="absolute rounded-full blur-[40px] animate-[float_7s_ease-in-out_infinite] w-[190px] h-[190px] bg-[#4F66BA]/45 top-[-10%] right-[-10%]" />
-          <div className="absolute rounded-full blur-[45px] animate-[float_9s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#8DD3F4]/30 bottom-[-20%] left-[-10%] delay-[-2s]" />
-          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#9ED4F7_1px,transparent_1px)] [background-size:16px_16px]" />
-        </>
-      )}
+          {project.isTexit && (
+            <>
+              <div className="absolute inset-0 bg-[#1B254B]" />
+              <div className="absolute rounded-full blur-[40px] animate-[float_7s_ease-in-out_infinite] w-[190px] h-[190px] bg-[#4F66BA]/45 top-[-10%] right-[-10%]" />
+              <div className="absolute rounded-full blur-[45px] animate-[float_9s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#8DD3F4]/30 bottom-[-20%] left-[-10%] delay-[-2s]" />
+              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#9ED4F7_1px,transparent_1px)] [background-size:16px_16px]" />
+            </>
+          )}
 
-      {project.isPublication && (
-        <>
-          <div className="absolute inset-0 bg-[#F4F8FD]" />
-          <div className="absolute rounded-full blur-[38px] animate-[float_8s_ease-in-out_infinite] w-[190px] h-[190px] bg-[#9ED4F7]/50 top-[-15%] left-[-10%]" />
-          <div className="absolute rounded-full blur-[42px] animate-[float_10s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#4F66BA]/25 bottom-[-20%] right-[-10%] delay-[-3s]" />
-          <div className="absolute inset-x-6 top-4 h-[1px] bg-[#4F66BA]/20" />
-          <div className="absolute inset-x-6 bottom-4 h-[1px] bg-[#4F66BA]/20" />
-        </>
-      )}
+          {project.isPublication && (
+            <>
+              <div className="absolute inset-0 bg-[#F4F8FD]" />
+              <div className="absolute rounded-full blur-[38px] animate-[float_8s_ease-in-out_infinite] w-[190px] h-[190px] bg-[#9ED4F7]/50 top-[-15%] left-[-10%]" />
+              <div className="absolute rounded-full blur-[42px] animate-[float_10s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#4F66BA]/25 bottom-[-20%] right-[-10%] delay-[-3s]" />
+              <div className="absolute inset-x-6 top-4 h-[1px] bg-[#4F66BA]/20" />
+              <div className="absolute inset-x-6 bottom-4 h-[1px] bg-[#4F66BA]/20" />
+            </>
+          )}
 
-      {project.isPodcast && (
-        <>
-          <div className="absolute inset-0 bg-[#142038]" />
-          <div className="absolute rounded-full blur-[40px] animate-[float_7s_ease-in-out_infinite] w-[190px] h-[190px] bg-[#1DB954]/30 top-[-10%] left-[-10%]" />
-          <div className="absolute rounded-full blur-[45px] animate-[float_9s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#4F66BA]/35 bottom-[-20%] right-[-10%] delay-[-2s]" />
-          <div className="absolute inset-x-10 bottom-3 flex items-end justify-center gap-1.5 opacity-25">
-            <span className="w-1 h-4 rounded-full bg-[#9ED4F7]" />
-            <span className="w-1 h-7 rounded-full bg-[#1DB954]" />
-            <span className="w-1 h-5 rounded-full bg-[#9ED4F7]" />
-            <span className="w-1 h-9 rounded-full bg-[#1DB954]" />
-            <span className="w-1 h-4 rounded-full bg-[#9ED4F7]" />
+          <div
+            className={`relative z-10 font-playfair font-bold text-lg sm:text-xl leading-snug px-6 text-center drop-shadow ${
+              project.isRedNote ? 'text-rust' : project.isPublication ? 'text-[#1E2A5E]' : 'text-white'
+            }`}
+          >
+            {project.title.length > 52 ? `${project.title.slice(0, 52)}…` : project.title}
           </div>
         </>
       )}
-
-      <div
-        className={`relative z-10 font-playfair font-bold text-lg sm:text-xl leading-snug px-6 text-center drop-shadow ${
-          project.isRedNote ? 'text-rust' : project.isPublication ? 'text-[#1E2A5E]' : 'text-white'
-        }`}
-      >
-        {project.title.length > 52 ? `${project.title.slice(0, 52)}…` : project.title}
-      </div>
     </div>
   </div>
 );

@@ -186,4 +186,22 @@ export const BANNER_CAPTIONS = {
     meta: '2025 · Toronto, ON',
     description: 'My awesome colleagues!',
   },
+  'banner-38.jpg': {
+    title: 'Econ Pathways',
+    meta: '2026 · McMaster University',
+    description:
+      'Led planning as VP Academics for the McMaster Economics Society’s Econ Pathways panel (sponsored by KPMG Canada & Celsius), bringing together speakers across Economics, Finance, Consulting, and Policy — plus launching the latest issue of The Rational Choice!',
+  },
+  'banner-39.jpg': {
+    title: 'Econ Pathways',
+    meta: '2026 · McMaster University',
+    description:
+      'Moderating our Econ Pathways panel discussion on diverse career pathways with an Economics degree and building genuine relationships with peers and mentors.',
+  },
+  'banner-40.jpg': {
+    title: 'the applied pod',
+    meta: '2026 · McMaster University',
+    description:
+      'Interviewing McMaster Economics alumnus Sam Febbraro (Canada Life) on our podcast, "the applied pod", about his career journey after graduating from Mac!',
+  },
 };

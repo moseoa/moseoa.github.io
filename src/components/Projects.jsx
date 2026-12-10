@@ -67,6 +67,16 @@ const projects = [
     link: 'https://www.maceconsociety.ca/magazine/TRC-Issue-2-Economic-Horizons.pdf#page=22',
     isPublication: true,
   },
+  {
+    id: 6,
+    title: 'the applied pod',
+    type: 'Podcast / Leadership',
+    subtitle: 'Founder & Host · McMaster Economics Society · 2026',
+    desc: 'Founded and host the McMaster Economics Society’s career-focused podcast — interviewing C-suite leaders, directors, McMaster alumni, and industry professionals with economics or adjacent degrees on their career journeys and advice for students.',
+    tags: ['Podcasting', 'Founder', 'McMaster Economics Society', 'Audio Production', 'Interviews'],
+    link: 'https://open.spotify.com/show/3fOMqyLQcCZzQEErAwm1jJ?si=504b3531cd8c455a',
+    isPodcast: true,
+  },
 ];
 
 const experiences = [
@@ -194,6 +204,21 @@ const ProjectPreviewCard = ({ project }) => (
           <div className="absolute rounded-full blur-[42px] animate-[float_10s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#4F66BA]/25 bottom-[-20%] right-[-10%] delay-[-3s]" />
           <div className="absolute inset-x-6 top-4 h-[1px] bg-[#4F66BA]/20" />
           <div className="absolute inset-x-6 bottom-4 h-[1px] bg-[#4F66BA]/20" />
+        </>
+      )}
+
+      {project.isPodcast && (
+        <>
+          <div className="absolute inset-0 bg-[#142038]" />
+          <div className="absolute rounded-full blur-[40px] animate-[float_7s_ease-in-out_infinite] w-[190px] h-[190px] bg-[#1DB954]/30 top-[-10%] left-[-10%]" />
+          <div className="absolute rounded-full blur-[45px] animate-[float_9s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#4F66BA]/35 bottom-[-20%] right-[-10%] delay-[-2s]" />
+          <div className="absolute inset-x-10 bottom-3 flex items-end justify-center gap-1.5 opacity-25">
+            <span className="w-1 h-4 rounded-full bg-[#9ED4F7]" />
+            <span className="w-1 h-7 rounded-full bg-[#1DB954]" />
+            <span className="w-1 h-5 rounded-full bg-[#9ED4F7]" />
+            <span className="w-1 h-9 rounded-full bg-[#1DB954]" />
+            <span className="w-1 h-4 rounded-full bg-[#9ED4F7]" />
+          </div>
         </>
       )}
 

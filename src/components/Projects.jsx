@@ -57,6 +57,16 @@ const projects = [
     stats: '1.2k followers · 345% engagement growth · 1 month to ship',
     isRedNote: true,
   },
+  {
+    id: 5,
+    title: 'From Pipe Dreams to Blindboxes: Consumption & Economics in Gen Z',
+    type: 'Publication / Economics',
+    subtitle: 'The Rational Choice · Issue 2: Economic Horizons (pp. 22–23) · 2026',
+    desc: 'Published article in the McMaster Economics Society’s journal examining Gen Z “trinket consumerism” — from blind-box scarcity and speculative hype to shifts in marginal propensity to consume, unattainable housing milestones, and gig-economy income.',
+    tags: ['Economics', 'Consumer Behaviour', 'The Rational Choice', 'Publication'],
+    link: 'https://www.maceconsociety.ca/magazine/TRC-Issue-2-Economic-Horizons.pdf#page=22',
+    isPublication: true,
+  },
 ];
 
 const experiences = [
@@ -177,9 +187,19 @@ const ProjectPreviewCard = ({ project }) => (
         </>
       )}
 
+      {project.isPublication && (
+        <>
+          <div className="absolute inset-0 bg-[#F4F8FD]" />
+          <div className="absolute rounded-full blur-[38px] animate-[float_8s_ease-in-out_infinite] w-[190px] h-[190px] bg-[#9ED4F7]/50 top-[-15%] left-[-10%]" />
+          <div className="absolute rounded-full blur-[42px] animate-[float_10s_ease-in-out_infinite] w-[200px] h-[200px] bg-[#4F66BA]/25 bottom-[-20%] right-[-10%] delay-[-3s]" />
+          <div className="absolute inset-x-6 top-4 h-[1px] bg-[#4F66BA]/20" />
+          <div className="absolute inset-x-6 bottom-4 h-[1px] bg-[#4F66BA]/20" />
+        </>
+      )}
+
       <div
         className={`relative z-10 font-playfair font-bold text-lg sm:text-xl leading-snug px-6 text-center drop-shadow ${
-          project.isRedNote ? 'text-rust' : 'text-white'
+          project.isRedNote ? 'text-rust' : project.isPublication ? 'text-[#1E2A5E]' : 'text-white'
         }`}
       >
         {project.title.length > 52 ? `${project.title.slice(0, 52)}…` : project.title}

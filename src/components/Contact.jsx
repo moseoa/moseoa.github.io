@@ -79,7 +79,7 @@ const Contact = () => {
 
   const summaryRows = [
     { key: 'projects', count: 6, label: 'projects' },
-    { key: 'experiences', count: 3, label: 'experiences' },
+    { key: 'experiences', count: 6, label: 'experiences' },
     { key: 'interests', count: 3, label: 'interests' },
     { key: 'grabbed', count: grabbed, label: 'sketches grabbed' },
   ];

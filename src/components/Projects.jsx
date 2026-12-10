@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, ChevronDown, Images } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BANNER_PHOTO_BY_FILENAME } from '../assets/data/bannerPhotos';
 import MySketchesTitle from './MySketchesTitle';
 import TornSketchCard from './TornSketchCard';
 import sketchProjectsSrc from '../assets/images/sketch-projects.jpg';
@@ -83,25 +84,80 @@ const projects = [
 
 const experiences = [
   {
-    id: 1,
+    id: 'youth-council',
+    category: 'Leadership',
+    role: 'Founder',
+    org: 'Constituency Youth Council · Hamilton, ON',
+    period: 'Sep 2026 – Present',
+    desc: 'Founded and lead a 10-member Federal Constituency Youth Council driving local civic engagement and holiday community initiatives, including a $200 donation and letters to youth shelters.',
+    photoFiles: ['banner-30.jpg'],
+  },
+  {
+    id: 'mes',
+    category: 'Leadership',
+    role: 'Vice President of Academics & Founder of The Applied Pod',
+    org: 'McMaster Economics Society · Hamilton, ON',
+    period: 'Sep 2025 – Present',
+    desc: 'Grew the Economics Mentorship Program from 20+ to 50+ mentor-mentee pairs, led EconPathways (100+ attendees, consulting/banking/policy speakers), secured $500 in KPMG sponsorship, and founded The Applied Pod interviewing econ alumni and C-suite guests.',
+    photoFiles: [
+      'banner-38.jpg',
+      'banner-39.jpg',
+      'banner-40.jpg',
+      'banner-31.jpg',
+      'banner-33.jpg',
+    ],
+  },
+  {
+    id: 'house-of-commons',
+    category: 'Work',
     role: 'Legislative & Constituency Assistant Intern',
     org: 'House of Commons · Office of MP Aslam Rana',
-    period: '2026 · Ottawa / Hamilton',
-    desc: 'Supporting legislative affairs including researching and drafting committee questions, policy briefs, and constituency casework at the grassroots level.',
+    period: 'May – Aug 2026 · Ottawa & Hamilton, ON',
+    desc: 'Migrated 1,000+ paper constituent case files into an online CRM, researched policy and drafted 5+ question briefs for Science & Research and Health standing committees, and resolved 20+ immigration and CRA cases.',
+    photoFiles: [
+      'banner-32.jpg',
+      'banner-25.jpg',
+      'banner-20.jpg',
+      'banner-07.jpg',
+      'banner-06.jpg',
+      'banner-03.jpg',
+      'banner-02.jpg',
+      'banner-26.jpg',
+      'banner-27.jpg',
+      'banner-28.jpg',
+      'banner-29.jpg',
+      'banner-21.jpg',
+      'banner-22.jpg',
+      'banner-04.jpg',
+      'banner-08.jpg',
+    ],
   },
   {
-    id: 2,
-    role: 'Management Consultant Intern — Operations (Healthcare Solutions)',
-    org: 'KPMG Canada',
-    period: 'Summer 2025 · Toronto',
-    desc: 'Worked on a regional healthcare structural reform engagement to improve patient care quality and helped develop risk and mitigation frameworks for a provincial healthcare client.',
+    id: 'zainab-campaign',
+    category: 'Leadership',
+    role: 'Communications Director',
+    org: 'Campaign for Milton Mayoral Candidate Zainab Azim · Milton, ON',
+    period: 'May – Aug 2026',
+    desc: 'Recruited 10+ volunteers through Instagram and Facebook to support 200+ doors knocked, and ran the campaign’s social channels producing weekly posts that reached 60K+ views.',
+    photoFiles: [],
   },
   {
-    id: 3,
+    id: 'mcmaster-recruitment',
+    category: 'Work',
     role: 'Communications Assistant',
-    org: 'McMaster University Student Recruitment',
-    period: '2025–Present · Hamilton',
-    desc: "Launched and scaled McMaster's first Chinese social media presence on RedNote (小红书), creating city-specific event visuals and content strategy.",
+    org: 'McMaster University Student Recruitment Office · Hamilton, ON',
+    period: 'Nov 2025 – Apr 2026',
+    desc: "Launched McMaster's first Chinese social media initiative on RedNote (小红书), pitching the strategy to leadership and scaling to 1.2K followers with 345% engagement growth in one month.",
+    photoFiles: [],
+  },
+  {
+    id: 'kpmg',
+    category: 'Work',
+    role: 'Management Consultant Intern — Operations (Healthcare Solutions)',
+    org: 'KPMG Canada · Toronto, ON',
+    period: 'Jul – Aug 2025',
+    desc: 'Built the Excel financial model and executive deck securing partner approval for an AI-enabled Clinical Services Planning tool across 4 clinical areas (30+ patient journeys, +15% projected efficiency), and drafted RFP risk/mitigation frameworks for a winning provincial bid.',
+    photoFiles: ['banner-37.jpg', 'banner-35.jpg'],
   },
 ];
 
@@ -243,6 +299,7 @@ const ProjectPreviewCard = ({ project }) => (
 
 const Projects = () => {
   const [activeModal, setActiveModal] = useState(null); // 'projects' | 'experiences' | 'interests' | null
+  const [expandedExpId, setExpandedExpId] = useState(null);
 
   const activeSketchCard = SKETCH_CARDS.find((card) => card.key === activeModal);
 
@@ -257,15 +314,22 @@ const Projects = () => {
   }, []);
 
   useEffect(() => {
-    if (!activeModal) return undefined;
+    if (!activeModal) {
+      setExpandedExpId(null);
+      return undefined;
+    }
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveModal(null);
+      if (e.key === 'Escape') {
+        if (document.querySelector('[data-banner-lightbox="true"]')) return;
+        setActiveModal(null);
+      }
     };
+    const prevOverflow = document.body.style.overflow;
     window.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
     };
   }, [activeModal]);
 
@@ -402,28 +466,132 @@ const Projects = () => {
                   </div>
                 )}
 
-                {/* Experiences list */}
+                {/* Experiences & Leadership list — press any role with loop photos to expand its gallery */}
                 {activeModal === 'experiences' && (
                   <div className="flex flex-col divide-y divide-[#DCEEFF]">
-                    {experiences.map((exp, idx) => (
-                      <article
-                        key={exp.id}
-                        className={idx === 0 ? 'pb-8' : 'py-8'}
-                      >
-                        <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-[#5B6FA8] mb-1.5">
-                          {exp.period}
-                        </p>
-                        <h4 className="font-playfair font-bold text-[1.45rem] sm:text-[1.65rem] text-[#1E2A5E] leading-snug mb-1">
-                          {exp.role}
-                        </h4>
-                        <p className="font-mono text-[0.75rem] text-[#4F66BA] mb-3">
-                          {exp.org}
-                        </p>
-                        <p className="text-[0.95rem] leading-[1.75] text-[#3A4A7C]">
-                          {exp.desc}
-                        </p>
-                      </article>
-                    ))}
+                    {experiences.map((exp, idx) => {
+                      const linkedPhotos = (exp.photoFiles || [])
+                        .map((file) => BANNER_PHOTO_BY_FILENAME[file])
+                        .filter(Boolean);
+                      const hasPhotos = linkedPhotos.length > 0;
+                      const isExpanded = expandedExpId === exp.id;
+
+                      return (
+                        <article
+                          key={exp.id}
+                          className={idx === 0 ? 'pb-7' : 'py-7'}
+                        >
+                          <div
+                            onClick={
+                              hasPhotos
+                                ? () => setExpandedExpId(isExpanded ? null : exp.id)
+                                : undefined
+                            }
+                            role={hasPhotos ? 'button' : undefined}
+                            tabIndex={hasPhotos ? 0 : undefined}
+                            aria-expanded={hasPhotos ? isExpanded : undefined}
+                            onKeyDown={
+                              hasPhotos
+                                ? (e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      setExpandedExpId(isExpanded ? null : exp.id);
+                                    }
+                                  }
+                                : undefined
+                            }
+                            className={`rounded-2xl transition-colors ${
+                              hasPhotos
+                                ? 'cursor-pointer p-3 -m-3 hover:bg-[#EAF5FF]/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F66BA]/50'
+                                : ''
+                            }`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span
+                                  className={`font-mono text-[0.62rem] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full border ${
+                                    exp.category === 'Leadership'
+                                      ? 'bg-[#EAF5FF] text-[#4F66BA] border-[#9ED4F7]'
+                                      : 'bg-white text-[#1E2A5E] border-[#C7E4FA]'
+                                  }`}
+                                >
+                                  {exp.category}
+                                </span>
+                                <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-[#5B6FA8]">
+                                  {exp.period}
+                                </p>
+                              </div>
+
+                              {hasPhotos && (
+                                <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[#4F66BA] bg-white border border-[#9ED4F7] px-3 py-1 rounded-full shadow-[1.5px_2px_0_#C7E4FA]">
+                                  <Images size={12} />
+                                  {linkedPhotos.length}{' '}
+                                  {linkedPhotos.length === 1 ? 'photo' : 'photos'}
+                                  <ChevronDown
+                                    size={13}
+                                    className={`transition-transform duration-200 ${
+                                      isExpanded ? 'rotate-180' : ''
+                                    }`}
+                                  />
+                                </span>
+                              )}
+                            </div>
+
+                            <h4 className="font-playfair font-bold text-[1.4rem] sm:text-[1.6rem] text-[#1E2A5E] leading-snug mb-1">
+                              {exp.role}
+                            </h4>
+                            <p className="font-mono text-[0.75rem] text-[#4F66BA] mb-2.5">
+                              {exp.org}
+                            </p>
+                            <p className="text-[0.94rem] leading-[1.75] text-[#3A4A7C]">
+                              {exp.desc}
+                            </p>
+                          </div>
+
+                          <AnimatePresence initial={false}>
+                            {hasPhotos && isExpanded && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                exit={{ opacity: 0, height: 0 }}
+                                transition={{ duration: 0.24, ease: 'easeInOut' }}
+                                className="overflow-hidden"
+                              >
+                                <div className="pt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                                  {linkedPhotos.map((photo) => (
+                                    <button
+                                      key={photo.filename}
+                                      type="button"
+                                      onClick={() =>
+                                        window.dispatchEvent(
+                                          new CustomEvent('open-banner-photo', {
+                                            detail: photo.filename,
+                                          })
+                                        )
+                                      }
+                                      aria-label={`Open ${photo.title} photo in gallery`}
+                                      className="group/thumb text-left p-1.5 bg-white border border-[#DCEEFF] rounded-xl shadow-[0_4px_12px_rgba(46,64,133,0.06)] hover:border-[#4F66BA] hover:-translate-y-0.5 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F66BA]/60"
+                                    >
+                                      <div className="aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#EAF3FB] mb-1.5">
+                                        <img
+                                          src={photo.src}
+                                          alt={photo.alt}
+                                          loading="lazy"
+                                          className="w-full h-full object-cover block transition-transform duration-300 group-hover/thumb:scale-105"
+                                        />
+                                      </div>
+                                      <p className="px-1 text-[0.72rem] leading-snug text-[#1E2A5E] font-medium line-clamp-2">
+                                        {photo.description || photo.title}
+                                      </p>
+                                    </button>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </article>
+                      );
+                    })}
                   </div>
                 )}
 

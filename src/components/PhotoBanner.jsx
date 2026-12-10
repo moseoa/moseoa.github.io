@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, Undo2, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BANNER_CAPTIONS, DEFAULT_BANNER_CAPTION } from '../assets/data/bannerCaptions';
+import { BANNER_PHOTOS } from '../assets/data/bannerPhotos';
 import cinnamorollSrc from '../assets/images/trinket-cinnamoroll.png';
 import bunnySrc from '../assets/images/trinket-bunny.png';
 import starSrc from '../assets/images/trinket-star.png';
@@ -17,27 +17,6 @@ const STICKER_OPTIONS = [
 ];
 
 const STICKER_BY_ID = Object.fromEntries(STICKER_OPTIONS.map((s) => [s.id, s]));
-
-const bannerModules = import.meta.glob('../assets/images/banner/*.jpg', {
-  eager: true,
-  import: 'default',
-});
-
-const BANNER_PHOTOS = Object.entries(bannerModules)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, src], index) => {
-    const filename = path.split('/').pop();
-    const caption = BANNER_CAPTIONS[filename] || DEFAULT_BANNER_CAPTION;
-    return {
-      id: path,
-      filename,
-      src,
-      alt: caption.title || `Seoa sketchbook moment ${index + 1}`,
-      title: caption.title,
-      meta: caption.meta,
-      description: caption.description,
-    };
-  });
 
 const TILTS = [
   '-rotate-[1.4deg]',
@@ -94,17 +73,29 @@ const PhotoBanner = () => {
   }, []);
 
   useEffect(() => {
+    const onOpenPhoto = (e) => {
+      const targetFilename = e.detail;
+      if (!targetFilename) return;
+      const idx = BANNER_PHOTOS.findIndex((p) => p.filename === targetFilename);
+      if (idx !== -1) setSelectedIndex(idx);
+    };
+    window.addEventListener('open-banner-photo', onOpenPhoto);
+    return () => window.removeEventListener('open-banner-photo', onOpenPhoto);
+  }, []);
+
+  useEffect(() => {
     if (selectedIndex === null) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setSelectedIndex(null);
       else if (e.key === 'ArrowLeft') showPrev();
       else if (e.key === 'ArrowRight') showNext();
     };
+    const prevOverflow = document.body.style.overflow;
     window.addEventListener('keydown', onKeyDown);
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
     };
   }, [selectedIndex, showPrev, showNext]);
 
@@ -280,12 +271,13 @@ const PhotoBanner = () => {
             role="dialog"
             aria-modal="true"
             aria-label={selectedPhoto.title}
+            data-banner-lightbox="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedIndex(null)}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-[#1E2A5E]/70 backdrop-blur-sm p-4 sm:p-8"
+            className="fixed inset-0 z-[250] flex items-center justify-center bg-[#1E2A5E]/70 backdrop-blur-sm p-4 sm:p-8"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}

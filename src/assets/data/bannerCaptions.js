@@ -204,4 +204,16 @@ export const BANNER_CAPTIONS = {
     description:
       'Interviewing McMaster Economics alumnus Sam Febbraro (Canada Life) on our podcast, "the applied pod", about his career journey after graduating from Mac!',
   },
+  'banner-41.jpg': {
+    title: 'Constituency Youth Council',
+    meta: '2026 · Hamilton, ON',
+    description:
+      'Preparing holiday letters and grocery gift cards with our youth council to donate to Good Shepherd Youth Shelter in Hamilton!',
+  },
+  'banner-42.jpg': {
+    title: 'Zainab for Mayor Campaign',
+    meta: '2026 · Milton, ON',
+    description:
+      'Out with the campaign team and volunteers supporting Milton mayoral candidate Zainab Azim!',
+  },
 };

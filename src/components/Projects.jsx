@@ -84,13 +84,22 @@ const projects = [
 
 const experiences = [
   {
+    id: 'i3-alliance',
+    category: 'Research',
+    role: 'Research Fellow Lead | Supervisor: Bita Pejam',
+    org: 'UN-Canada: I3 Alliance · Hamilton, ON',
+    period: 'Sep 2026 – Present',
+    desc: 'Lead a team of 4 researching digital infrastructure to help reduce human trafficking at the Windsor–Detroit border, consulting legal clinics on migrant worker rights using focus groups, discourse analysis, and preliminary consultations.',
+    photoFiles: ['banner-14.jpg'],
+  },
+  {
     id: 'youth-council',
     category: 'Leadership',
     role: 'Founder',
     org: 'Constituency Youth Council · Hamilton, ON',
     period: 'Sep 2026 – Present',
-    desc: 'Founded and lead a 10-member Federal Constituency Youth Council driving local civic engagement and holiday community initiatives, including a $200 donation and letters to youth shelters.',
-    photoFiles: ['banner-30.jpg'],
+    desc: 'Founded and lead a 10-member Federal Constituency Youth Council driving local civic engagement and holiday community initiatives, including donating grocery gift cards and holiday letters to Good Shepherd Youth Shelter in Hamilton.',
+    photoFiles: ['banner-41.jpg', 'banner-30.jpg'],
   },
   {
     id: 'mes',
@@ -139,7 +148,7 @@ const experiences = [
     org: 'Campaign for Milton Mayoral Candidate Zainab Azim · Milton, ON',
     period: 'May – Aug 2026',
     desc: 'Recruited 10+ volunteers through Instagram and Facebook to support 200+ doors knocked, and ran the campaign’s social channels producing weekly posts that reached 60K+ views.',
-    photoFiles: [],
+    photoFiles: ['banner-42.jpg'],
   },
   {
     id: 'mcmaster-recruitment',
@@ -510,9 +519,11 @@ const Projects = () => {
                               <div className="flex flex-wrap items-center gap-2">
                                 <span
                                   className={`font-mono text-[0.62rem] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full border ${
-                                    exp.category === 'Leadership'
-                                      ? 'bg-[#EAF5FF] text-[#4F66BA] border-[#9ED4F7]'
-                                      : 'bg-white text-[#1E2A5E] border-[#C7E4FA]'
+                                    {
+                                      Research: 'bg-[#1E2A5E] text-white border-[#1E2A5E]',
+                                      Leadership: 'bg-[#EAF5FF] text-[#4F66BA] border-[#9ED4F7]',
+                                      Work: 'bg-white text-[#1E2A5E] border-[#C7E4FA]',
+                                    }[exp.category] || 'bg-white text-[#1E2A5E] border-[#C7E4FA]'
                                   }`}
                                 >
                                   {exp.category}
